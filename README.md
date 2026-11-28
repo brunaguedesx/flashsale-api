@@ -13,23 +13,78 @@ A aplicação utiliza FastAPI, MongoDB e Redis. O MongoDB é responsável pela p
 - Docker
 - Docker Compose
 
+## Requisitos
+
+Para executar o projeto, é necessário ter instalados:
+
+- Git
+- Docker Desktop
+
+Não é necessário instalar Python, MongoDB, Redis ou bibliotecas separadamente, pois a aplicação, o banco de dados e o cache são executados através do Docker Compose.
+
 ## Como executar
 
-Na raiz do projeto, execute:
+Para executar o projeto em outro computador, abra o terminal do computador. Pode ser o Prompt de Comando, o PowerShell ou o terminal integrado do VS Code.
+
+Primeiro, clone o repositório com o comando:
+
+```bash
+git clone https://github.com/brunaguedesx/flashsale-api.git
+```
+
+Esse comando baixa uma cópia do projeto para o computador.
+
+Após o clone, será criada uma pasta chamada `flashsale-api`. Para entrar nessa pasta, execute:
+
+```bash
+cd flashsale-api
+```
+
+O comando `cd` significa “change directory” e serve para entrar em uma pasta no terminal.
+
+Depois de entrar na pasta do projeto, execute o Docker Compose:
 
 ```bash
 docker compose up --build
 ```
 
-Para parar os containers:
+Esse comando cria e inicia os containers da aplicação, do MongoDB e do Redis.
+
+A API estará disponível em:
+
+```text
+http://localhost:8000/docs
+```
+
+Nessa página, é possível testar os endpoints da API através do Swagger.
+
+## Como parar a aplicação
+
+Para interromper a execução no terminal, pressione:
+
+```text
+Ctrl + C
+```
+
+Para parar e remover os containers criados pelo Docker Compose, execute:
 
 ```bash
 docker compose down
 ```
 
-A documentação interativa da API estará disponível em:
+## Como executar novamente
 
-http://localhost:8000/docs
+Para executar o projeto novamente, entre na pasta do projeto e rode:
+
+```bash
+cd flashsale-api
+docker compose up --build
+```
+
+## Observação
+
+Não é necessário instalar MongoDB ou Redis separadamente, pois ambos são executados automaticamente pelo Docker Compose.
+
 
 ## Variáveis de ambiente
 
