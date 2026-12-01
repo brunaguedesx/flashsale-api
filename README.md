@@ -231,6 +231,18 @@ As principais situações são:
 
 A invalidação evita que o usuário visualize informações desatualizadas sobre o estoque disponível.
 
+## Script Lua para reservas simultâneas
+
+O projeto possui o script `app/scripts/reserve_stock.lua`, utilizado para realizar operações de reserva de estoque de forma atômica no Redis.
+
+O objetivo do script é evitar problemas de concorrência quando vários usuários tentam reservar o mesmo produto ao mesmo tempo.
+
+Sem esse controle, duas reservas poderiam ser aceitas simultaneamente mesmo quando o estoque disponível fosse insuficiente.
+
+Com o script Lua, as verificações e atualizações de estoque são executadas como uma única operação. Dessa forma, apenas uma reserva consegue utilizar a última unidade disponível.
+
+Isso ajuda a garantir que o sistema não permita que o número de itens reservados ultrapasse o estoque existente.
+
 ## Regras de negócio
 
 ### Reserva temporária
